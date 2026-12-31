@@ -18,7 +18,7 @@ jobs:
       - name: Download the current files
         run: |
           set -u
-          for slug in civil-court-fees-history guideline-hourly-rates guideline-hourly-rates-real-terms bank-rate special-account-rate costs-rules-timeline county-court-waiting-times scco-bills-assessed ai-costs-rules-benchmark; do
+          for slug in civil-court-fees-history guideline-hourly-rates guideline-hourly-rates-real-terms bank-rate special-account-rate costs-rules-timeline county-court-waiting-times scco-bills-assessed nhs-clinical-negligence-payments ai-costs-rules-benchmark; do
             if curl -fsS -A "uk-legal-costs-data sync (github.com/Ments123/uk-legal-costs-data)" "https://www.dmdcosts.co.uk/data/${slug}.csv" -o "/tmp/${slug}.csv"; then
               # Keep only well-formed downloads: a header line and at least one row.
               if [ "$(wc -l < "/tmp/${slug}.csv")" -ge 2 ]; then mv "/tmp/${slug}.csv" "data/${slug}.csv"; fi
